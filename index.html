@@ -19,14 +19,14 @@
 <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@^0.163.0/build/three.module.min.js"
+      "three": "https://cdn.jsdelivr.net/npm/three@^0.183.0/build/three.module.min.js"
     }
   }
 </script>
 
 <!-- Model Viewer + Effects Library -->
-<script type="module" src=" https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer-module.min.js "></script>
-<script type="module" src=" https://cdn.jsdelivr.net/npm/@google/model-viewer-effects/dist/model-viewer-effects.min.js "></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer-module.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer-effects@1.5.0/dist/model-viewer-effects.min.js"></script>
 
 
   <!-- Bootstrap core CSS -->
@@ -57,10 +57,10 @@
           <div class="update-bar"></div>
       </div>
       <effect-composer render-mode="quality" id="customComposer">
-        <ssao-effect id="ssao" blend-mode="DEFAULT" opacity="0.5" strength="10"></ssao-effect>
+        <ssao-effect id="ssao" blend-mode="NORMAL" opacity="0.5" strength="10"></ssao-effect>
         <bloom-effect id="bloom" strength="1" radius="0.6" threshold="1" blend-mode="ADD" opacity="0.5" smoothing="1"></bloom-effect>
         <color-grade-effect blend-mode="ADD" opacity="0.08" tonemapping="REINHARD2" brightness="0" contrast="0.6" saturation="0.5" hue="6"></color-grade-effect>
-        <smaa-effect id="smaa" blend-mode="DEFAULT" opacity="1" quality="HIGH"></smaa-effect>
+        <smaa-effect id="smaa" blend-mode="NORMAL" opacity="1" quality="HIGH"></smaa-effect>
       </effect-composer>
     </model-viewer>  
     <style>
