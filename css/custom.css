@@ -154,15 +154,6 @@ bottom: 70%;
   bottom: 100%;
   }
 
-.noselect {
--webkit-touch-callout: none; /* iOS Safari */
-  -webkit-user-select: none; /* Safari */
-   -khtml-user-select: none; /* Konqueror HTML */
-     -moz-user-select: none; /* Old versions of Firefox */
-      -ms-user-select: none; /* Internet Explorer/Edge */
-          user-select: none; /* Non-prefixed version, currently
-                                supported by Chrome, Edge, Opera and Firefox */
-}
 
 /* If the screen size is 2000px wide or more, set the font-size of <div> to 3vw */
 @media screen and (min-width: 2000px) {
@@ -511,3 +502,284 @@ transition-delay:.2s;
   text-shadow: 0 0 20px #000000;
 }
 /* Gallery Finish */
+
+/* Modern visual treatment - layout-preserving overrides */
+:root {
+  --portfolio-bg: #edf0ed;
+  --portfolio-ink: #17202a;
+  --portfolio-muted: #66717a;
+  --portfolio-line: rgba(23, 32, 42, 0.12);
+  --portfolio-surface: rgba(255, 255, 255, 0.94);
+  --portfolio-accent: #d9ef43;
+  --portfolio-accent-strong: #bed72d;
+}
+
+body,
+html {
+  background-color: var(--portfolio-bg);
+  background-image:
+    linear-gradient(rgba(23, 32, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 42, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--portfolio-ink);
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.05rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.navtitle,
+.homepagetitle {
+  letter-spacing: 0;
+}
+
+h1 {
+  line-height: 0.95;
+}
+
+h2 {
+  line-height: 1.15;
+}
+
+.text-shadowed,
+.y2kstroke,
+.y2kstrokesmall,
+.crazystroke,
+.crazystrokesmall {
+  color: var(--portfolio-ink);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+.text-shadowed {
+  text-shadow: none;
+}
+
+.section {
+  border-top: 1px solid var(--portfolio-line);
+}
+
+.section h2 {
+  color: var(--portfolio-ink);
+}
+
+.section p {
+  color: var(--portfolio-muted);
+}
+
+.navgradgrey,
+.navgradblack {
+  background: rgba(23, 32, 42, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -8px 28px rgba(23, 32, 42, 0.14);
+  backdrop-filter: blur(16px);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: color 160ms ease;
+}
+
+.navbar-dark .navbar-nav .active>.nav-link,
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .nav-link.show,
+.navbar-dark .navbar-nav .show>.nav-link {
+  color: var(--portfolio-accent);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-brand a:hover {
+  color: var(--portfolio-accent);
+  text-decoration: none;
+}
+
+.navbar-brand a {
+  color: #ffffff;
+  transition: color 160ms ease;
+}
+
+.navbar-toggler,
+.navbar-toggler.crazygreen {
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 4px;
+}
+
+.navbar-toggler .y2kstrokesmall {
+  color: #ffffff;
+}
+
+.textboxshadowed {
+  color: var(--portfolio-ink);
+  background: var(--portfolio-surface);
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgba(23, 32, 42, 0.10);
+}
+
+.form-control {
+  border: 1px solid var(--portfolio-line);
+  border-radius: 4px !important;
+  color: var(--portfolio-ink);
+  background: #ffffff;
+}
+
+.form-control:focus {
+  border-color: var(--portfolio-ink);
+  box-shadow: 0 0 0 3px rgba(23, 32, 42, 0.08);
+}
+
+.btn-primary {
+  color: var(--portfolio-ink);
+  background: var(--portfolio-accent);
+  border: 1px solid var(--portfolio-ink);
+  border-radius: 4px !important;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  color: var(--portfolio-ink);
+  background: var(--portfolio-accent-strong);
+  border-color: var(--portfolio-ink);
+  box-shadow: 4px 4px 0 var(--portfolio-ink);
+  transform: translateY(-2px);
+}
+
+.featherlight-content {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+.featherlight-close-icon {
+  color: var(--portfolio-ink) !important;
+  background: var(--portfolio-accent) !important;
+  border: 1px solid var(--portfolio-ink);
+  border-radius: 3px;
+  font-size: 16px !important;
+}
+
+.featherlight-next:hover {
+  background: linear-gradient(270deg, rgba(217, 239, 67, 0.22) 35%, rgba(255, 255, 255, 0) 100%);
+}
+
+.featherlight-previous:hover {
+  background: linear-gradient(90deg, rgba(217, 239, 67, 0.22) 35%, rgba(255, 255, 255, 0) 100%);
+}
+
+.hovereffect2 img,
+.hovereffect img {
+  transition: transform 350ms cubic-bezier(.2,.7,.2,1), filter 350ms ease;
+}
+
+.hovereffect2:hover img,
+.hovereffect:hover img {
+  filter: saturate(0.88) contrast(1.04);
+}
+
+.crazygreen {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+.carmidground,
+.contactforeground,
+.designforeground {
+  color: var(--portfolio-ink);
+}
+
+.carbackground {
+  background-color: var(--portfolio-bg);
+  background-image:
+    radial-gradient(circle at 68% 42%, rgba(255, 255, 255, 0.82) 0, transparent 38%),
+    linear-gradient(rgba(23, 32, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 42, 0.045) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+
+/* Homepage title refinement */
+.homepagetitle {
+  margin: 0;
+  font-family: "Orbitron", sans-serif !important;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 0.78;
+  color: var(--portfolio-ink);
+}
+
+.homepagetitle::before {
+  content: "3D ARTIST / DIGITAL DESIGNER";
+  display: block;
+  margin: 0 0 0.55em;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.11em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--portfolio-muted);
+}
+
+.title-name {
+  display: block;
+}
+
+.title-name-first {
+  color: var(--portfolio-ink);
+}
+
+.title-name-last {
+  color: var(--portfolio-ink);
+}
+
+.title-dot {
+  color: var(--portfolio-accent-strong);
+}
+
+@media (min-width: 601px) {
+  .homepagetitle {
+    font-size: clamp(4.5rem, 7vw, 7.5rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .homepagetitle {
+    font-size: clamp(3.2rem, 15vw, 5.25rem);
+  }
+
+  .homepagetitle::before {
+    margin-bottom: 0.7em;
+  }
+}
+
+.navbar a:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: none;
+  box-shadow: inset 0 -2px 0 var(--portfolio-accent);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: rgba(23, 32, 42, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 0 -15px;
+    padding: 8px 15px;
+  }
+
+  .contactforeground > .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .contactforeground > .row > .container {
+    max-width: 100%;
+  }
+}
+
